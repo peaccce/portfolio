@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="PORTFOLIO 示例作品页面：用于课程网站搭建练习。" />
+    <title>WORKS — PORTFOLIO.</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <header class="site-header" aria-label="网站导航栏">
+      <a class="wordmark" href="index.html" aria-label="PORTFOLIO 首页">PORTFOLIO.</a>
+      <nav class="site-nav" aria-label="主要导航">
+        <a href="index.html">HOME</a>
+        <a href="works.html" aria-current="page">WORKS</a>
+        <a href="about.html">ABOUT</a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <header class="page-intro works-intro four-grid reveal">
+        <p class="eyebrow">SELECTED WORKS</p>
+        <h1>练习与观察</h1>
+        <p class="page-intro-note">
+          以下项目均为课程网站的示例结构，不代表真实项目成果。名称、类型、年份与封面均可在后续替换。
+        </p>
+      </header>
+
+      <section class="works-section works-page" aria-label="示例项目列表">
+        <div class="works-list">
+          <a class="project-card project-card--landscape four-grid reveal" href="project-01.html" aria-label="查看示例项目一详情">
+            <div class="project-number" aria-hidden="true">01</div>
+            <div class="project-image">
+              <img src="assets/images/work-01-space.png" alt="自然光下的混凝土与暖色墙面建筑空间" width="1536" height="1024" />
+            </div>
+            <div class="project-copy">
+              <p class="project-meta">信息体验设计 · 20XX</p>
+              <h2 class="project-title">示例项目一</h2>
+              <p>课程作业占位项目，用于展示项目卡片和详情页结构。</p>
+              <span class="text-link">查看项目详情</span>
+            </div>
+          </a>
+
+          <a class="project-card project-card--portrait four-grid reveal" href="project-02.html" aria-label="查看示例项目二详情">
+            <div class="project-number" aria-hidden="true">02</div>
+            <div class="project-image">
+              <img src="assets/images/work-02-object.png" alt="自然光下的产品原型、纸张模型与设计草图" width="1024" height="1536" />
+            </div>
+            <div class="project-copy">
+              <p class="project-meta">交互设计练习 · 20XX</p>
+              <h2 class="project-title">示例项目二</h2>
+              <p>课程作业占位项目，用于测试信息层级和响应式布局。</p>
+              <span class="text-link">查看项目详情</span>
+            </div>
+          </a>
+
+          <a class="project-card project-card--cinematic four-grid reveal" href="project-03.html" aria-label="查看示例项目三详情">
+            <div class="project-number" aria-hidden="true">03</div>
+            <div class="project-image">
+              <img src="assets/images/work-03-interface.png" alt="平板界面线框与纸张信息结构研究" width="1680" height="945" />
+            </div>
+            <div class="project-copy">
+              <p class="project-meta">工业设计练习 · 20XX</p>
+              <h2 class="project-title">示例项目三</h2>
+              <p>课程作业占位项目，用于预览完整作品列表和页面跳转。</p>
+              <span class="text-link">查看项目详情</span>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer four-grid">
+      <a class="wordmark footer-mark" href="index.html">PORTFOLIO.</a>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="index.html">HOME</a><a href="works.html">WORKS</a><a href="about.html">ABOUT</a>
+      </nav>
+      <div class="contact"><p>CONTACT</p><p>邮箱待补充</p></div>
+      <p class="copyright">© <span data-current-year>2026</span> PORTFOLIO. STUDY IN PROGRESS.</p>
+    </footer>
+  </body>
+</html>
