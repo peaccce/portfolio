@@ -1,0 +1,1 @@
+{"name":"portfolio-cosmic","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"vite","build":"vite build","preview":"vite preview --host 127.0.0.1 --port 5191"},"dependencies":{"@vitejs/plugin-react":"latest","framer-motion":"latest","gsap":"latest","hls.js":"latest","react":"latest","react-dom":"latest","three":"^0.188.0","vite":"^8.3.2"}}

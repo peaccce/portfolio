@@ -113,3 +113,60 @@ if (!reduceMotion) {
 window.addEventListener("pageshow", () => {
   document.body.classList.remove("page-leaving");
 });
+
+const windowHome = document.querySelector(".window-home");
+
+if (windowHome) {
+  const sectionLinks = [...document.querySelectorAll("[data-section-link]")];
+  const sections = [...document.querySelectorAll("[data-section]")];
+  const scaleRule = document.querySelector(".scale-rule");
+
+  const setActiveSection = (sectionId) => {
+    const activeIndex = sectionLinks.findIndex((link) => link.dataset.sectionLink === sectionId);
+
+    sectionLinks.forEach((link) => {
+      if (link.dataset.sectionLink === sectionId) {
+        link.setAttribute("aria-current", "true");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+
+    if (scaleRule && activeIndex >= 0) {
+      const progress = sectionLinks.length > 1 ? (activeIndex / (sectionLinks.length - 1)) * 100 : 0;
+      scaleRule.style.setProperty("--scale-progress", `${progress}%`);
+    }
+  };
+
+  if ("IntersectionObserver" in window) {
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+        if (visible) setActiveSection(visible.target.dataset.section);
+      },
+      { rootMargin: "-28% 0px -52%", threshold: [0, 0.15, 0.35] },
+    );
+
+    sections.forEach((section) => sectionObserver.observe(section));
+  }
+
+  const windowScene = document.querySelector("[data-window-scene]");
+
+  if (windowScene && !reduceMotion && window.matchMedia("(pointer: fine)").matches) {
+    windowScene.addEventListener("pointermove", (event) => {
+      const bounds = windowScene.getBoundingClientRect();
+      const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * -12;
+      const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * -8;
+      windowScene.style.setProperty("--scene-x", `${x}px`);
+      windowScene.style.setProperty("--scene-y", `${y}px`);
+    });
+
+    windowScene.addEventListener("pointerleave", () => {
+      windowScene.style.setProperty("--scene-x", "0px");
+      windowScene.style.setProperty("--scene-y", "0px");
+    });
+  }
+}
