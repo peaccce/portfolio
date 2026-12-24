@@ -11,3 +11,19 @@
 #contact .footer-wash{background:linear-gradient(180deg,#02030570,#020305b8),radial-gradient(circle at center,#0000,#02030575)}
 #contact .footer-copy h2 em{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:400}
 @media(max-width:760px){.hero h1{font-size:20vw}.hero:before{background-position:50% center}}
+.project>.card-ripple{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:saturate(.65) brightness(.75);transition:filter .7s}
+.project:hover>.card-ripple{filter:saturate(.8) brightness(.45)}
+.project:hover>img{transform:none}
+.project .hover{backdrop-filter:none}
+
+@media (prefers-reduced-motion: no-preference){
+  .hero::before,#contact::before{
+    transform-origin:50% 10%;
+    animation:vortex-drift 17s ease-in-out infinite alternate;
+  }
+  #contact::before{animation-delay:-8s}
+  @keyframes vortex-drift{
+    from{transform:scale(1.09) scaleY(.46) rotate(-2deg) scaleY(2.174)}
+    to{transform:scale(1.14) scaleY(.46) rotate(2deg) scaleY(2.174)}
+  }
+}
